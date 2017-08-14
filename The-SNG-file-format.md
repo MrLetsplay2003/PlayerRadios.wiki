@@ -1,8 +1,8 @@
 An SNG-File in itself is pretty simple. It consists of a song header (Song ID, Song name, Song length, Song TPS, Song height/layers) and a body consisting of notes/pauses. Inspired by the NBS file format (http://www.stuffbydavid.com/mcnbs/format)
 
 Song header:
-- Song ID (4 bytes, Integer) - The song ID (Varies for every server as IDs are automatically set)
-- Song name (2 bytes length, x modified UTF-8, String) - The song name, see https://docs.oracle.com/javase/7/docs/api/java/io/DataOutput.html#writeUTF(java.lang.String) for help
+- Song ID (4 bytes, Integer) - The song's ID (Varies for every server as IDs are automatically set)
+- Song name (2 bytes length, x bytes name, String) - The song's name
 - Song length (4 bytes, Integer) - The song's length in ticks. Can be calculated later
 - Song TPS (2 bytes, Short) - The song's ticks per second multiplied by 100
 - Song height (1 byte) - The song's height/layers
