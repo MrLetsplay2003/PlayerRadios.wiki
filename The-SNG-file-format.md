@@ -11,7 +11,7 @@ Song body:
 - First data byte (1 byte):
  1. 2 bits - Data type (00 = note, 01 = pause, 10 = song end)
  2. 1 bit - Indicates whether this is the last note of this tick
- 3. 5 bits - The first chunk data
+ 3. 5 bits - The first chunk of data
 - If the data type is "note":
  1. The first data chunk is the note's pitch
  2. Note instrument (1 byte) - A list of instruments can be found here (http://www.stuffbydavid.com/mcnbs/format) under Part #2, Step #3
