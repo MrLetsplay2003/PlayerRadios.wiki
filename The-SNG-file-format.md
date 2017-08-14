@@ -9,13 +9,13 @@ Song header:
 
 Song body:
 - First data byte (1 byte):
- 1. 2 bits - Data type (00 = note, 01 = pause, 10 = song end)
- 2. 1 bit - Indicates whether this is the last note of this tick
- 3. 5 bits - The first chunk of data
+    1. 2 bits - Data type (00 = note, 01 = pause, 10 = song end)
+    2. 1 bit - Indicates whether this is the last note of this tick
+    3. 5 bits - The first chunk of data
 - If the data type is "note":
- 1. The first data chunk is the note's pitch
- 2. Note instrument (1 byte) - A list of instruments can be found here (http://www.stuffbydavid.com/mcnbs/format) under Part #2, Step #3
+    1. The first data chunk is the note's pitch
+    2. Note instrument (1 byte) - A list of instruments can be found here (http://www.stuffbydavid.com/mcnbs/format) under Part #2, Step #3
 - If the data type is "pause":
- 1. Pause length (First data chunk + 1 byte) - The pause's length (e.g.: if the first data chunk is 00101 and the byte is 01001000 then the pause would be 8+64+256+1024 = 1352 ticks long)
+    1. Pause length (First data chunk + 1 byte) - The pause's length (e.g.: if the first data chunk is 00101 and the byte is 01001000 then the pause would be 8+64+256+1024 = 1352 ticks long)
 - If the data type is "song end":
- 1. The song has ended
+    1. The song has ended
