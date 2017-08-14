@@ -5,7 +5,13 @@ Song header:
 - Song name (4 bytes length, x bytes name, String) - The song name
 - Song length (4 bytes, Integer) - The song's length in ticks. Can be calculated later
 - Song TPS (2 bytes, Short) - The song's ticks per second multiplied by 100
-- Song height (1 byte, Byte) - The song's height/layers
+- Song height (1 byte) - The song's height/layers
 
 Song body:
-- First data byte (1 byte, Byte):
+- First data byte (1 byte):
+ - 2 bits - Data type (00 = note, 01 = pause, 10 = song end)
+ - 1 bit - Indicates whether this is the last note of this tick
+ - 5 bits - The first chunk data
+- If the data type is "note":
+ - The first data chunk is the note's pitch
+ - Note instrument (1 byte) - A list of instruments can be found here (http://www.stuffbydavid.com/mcnbs/format) under Part #2, Step #3
