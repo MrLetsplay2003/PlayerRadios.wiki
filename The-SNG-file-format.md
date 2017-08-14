@@ -16,6 +16,6 @@ Song body:
   - The first data chunk is the note's pitch
   - Note instrument (1 byte) - A list of instruments can be found here (http://www.stuffbydavid.com/mcnbs/format) under Part #2, Step #3
 - If the data type is "pause":
-  - Pause length (First data chunk + 1 byte) - The pause's length (e.g.: if the first data chunk is 00101 and the byte is 01001000 then the pause would be 8+64+256+1024 = 1352 ticks long)
+  - Pause length (First data chunk + 1 byte) - The pause's length (e.g.: if the first data chunk is `00101` and the byte is `01001000` then the pause would be 8+64+256+1024 = 1352 ticks long)
 - If the data type is "song end":
   - The song has ended
