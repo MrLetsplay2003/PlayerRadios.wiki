@@ -9,7 +9,7 @@ Song header:
 
 Song body:
 - First data byte (1 byte):
-  - 2 bits - Data type (00 = note, 01 = pause, 10 = song end)
+  - 2 bits - Data type (`00` = note, `01` = pause, `10` = song end)
   - 1 bit - Indicates whether this is the last note of this tick
   - 5 bits - The first chunk of data
 - If the data type is "note":
