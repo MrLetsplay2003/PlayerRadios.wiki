@@ -1,3 +1,5 @@
+**NOTE: THIS PAGE IS OUTDATED**
+
 An SNG-File in itself is pretty simple. It consists of a song header (Song ID, Song name, Song length, Song TPS, Song height/layers) and a body consisting of notes/pauses. Inspired by the NBS file format (http://www.stuffbydavid.com/mcnbs/format)
 
 Song header:
