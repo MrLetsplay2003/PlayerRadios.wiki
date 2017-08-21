@@ -10,7 +10,7 @@ Song header:
 
 Song body:
 - First data byte (1 byte):
-  - 2 bits - Data type (`00` = note, `01` = pause, `10` = song end, `11` = file end)
+  - 2 bits - Data type (`00` = note, `01` = pause, `10` = end)
   - 1 bit - Indicates whether this is the last note/pause of this tick
   - 5 bits - The first chunk of data
 - If the data type is "note":
@@ -18,7 +18,6 @@ Song body:
   - Note instrument (1 byte) - A list of instruments can be found here (http://www.stuffbydavid.com/mcnbs/format) under Part #2, Step #3
 - If the data type is "pause":
   - Second data chunk (First data chunk + 1 byte) - The pause's length (e.g.: if the first data chunk is `00101` and the second data chunk is `01001000` then the pause would be `0010101001000` = 8+64+256+1024 = 1352 ticks long)
-- If the data type is "song end":
-  - The song has ended. There should be more songs after this. Continue back at the song header
-- If the data type is "file end":
-  - The file ends here. There are no more songs after this
+- If the data type is "end":
+  - If the first chunk of data is `00001` (1): The file has ended. There are no more songs after this
+  - If the first chunk of data is `00000` (0): The song has ended. There should be more songs after this. Continue back at the song header
