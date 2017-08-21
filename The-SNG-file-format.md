@@ -1,7 +1,9 @@
-An SNG-File in itself is pretty simple. It consists of one or multiple song headers (Song ID, Song name, Song length, Song TPS, Song height/layers), each associated with one body consisting of notes/pauses. Inspired by the NBS file format (http://www.stuffbydavid.com/mcnbs/format)
+An SNG-File in itself is pretty simple. It consists of a file header, one or multiple song headers (Song ID, Song name, Song length, Song TPS, Song height/layers), each associated with one body consisting of notes/pauses. Inspired by the NBS file format (http://www.stuffbydavid.com/mcnbs/format)
+
+File header:
+- sngF (4 bytes, String) - the literal string "sngF". Indicates that this is indeed an SNG file
 
 Song header:
-- sngF (4 bytes, String) - the literal string "sngF". Indicates that this is indeed an SNG file
 - Song ID (4 bytes, Integer) - The song's ID (Varies for every server as IDs are automatically set)
 - Song name (2 bytes length, <length> bytes name, String) - The song's name
 - Song length (4 bytes, Integer) - The song's length in ticks. Can be calculated later
