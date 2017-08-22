@@ -12,7 +12,7 @@ Song header:
 
 Song body:
 - First data byte (1 byte):
-  - 2 bits - Data type (`00` = note, `01` = pause, `10` = end)
+  - 2 bits - Data type (`00` = note, `01` = pause, `10` = end, `11` = custom instrument)
   - 1 bit - Indicates whether this is the last note/pause of this tick
   - 5 bits - The first chunk of data
 - If the data type is "note":
@@ -23,3 +23,6 @@ Song body:
 - If the data type is "end":
   - If the first chunk of data is `00001` (1): The file has ended. There are no more songs after this
   - If the first chunk of data is `00000` (0): The song has ended. There should be more songs after this. Continue back at the song header
+- If the data type is "custom instrument":
+  - The first data chunk is the custom instrument's id
+  - Custom sound name (2 bytes length, <length> bytes custom sound name, String)
