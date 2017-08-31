@@ -7,7 +7,7 @@ File header:
 
 Song header:
 - Song ID (4 bytes, Integer) - The song's ID (Varies for every server as IDs are automatically set)
-- Song name (2 bytes length, <length> bytes name, String) - The song's name
+- Song name (2 bytes length, `length` bytes name, String) - The song's name
 - Song length (4 bytes, Integer) - The song's length in ticks. Can be calculated later
 - Song TPS (2 bytes, Short) - The song's ticks per second multiplied by 100
 - Song height (1 byte) - The song's height/layers
@@ -27,4 +27,4 @@ Song body:
   - If the first chunk of data is `00000` (0): The song has ended. There should be more songs after this. Continue back at the song header
 - If the data type is "custom sound":
   - The first data chunk is the custom instrument's id
-  - Custom sound name (2 bytes length, <length> bytes custom sound name, String)
+  - Custom sound name (2 bytes length, `length` bytes custom sound name, String)
